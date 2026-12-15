@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="color-scheme" content="light dark">
+<title>Local Key Forge</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span class="logo" aria-hidden="true">🗝</span> Local Key Forge</div>
+    <div class="badge" title="A Content-Security-Policy in this page blocks all network requests (connect-src 'none').">
+      <span class="dot"></span> Runs 100% in your browser · network blocked
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <form id="form" class="panel" autocomplete="off">
+    <section class="card">
+      <h2><span class="n">1</span> Choose an algorithm</h2>
+      <div id="families"></div>
+      <p id="blurb" class="blurb"></p>
+      <div id="param-wrap" class="field">
+        <label id="param-label" for="param">Parameters</label>
+        <select id="param"></select>
+      </div>
+      <p id="pq-note" class="pq-note" hidden>Post-quantum algorithms resist attacks by quantum computers. Tooling support is still maturing — consider pairing with a classical key.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span> Name your files</h2>
+      <div class="field"><label for="basename">File name</label><input id="basename" value="mykey" spellcheck="false" placeholder="mykey"></div>
+      <div class="field" id="ssh-opt"><label for="comment">SSH key comment <span class="opt">optional</span></label><input id="comment" placeholder="you@laptop" spellcheck="false"></div>
+    </section>
+
+    <section class="card" id="cert-card">
+      <h2><span class="n">3</span> Certificate <span class="opt">optional</span></h2>
+      <label class="switch"><input type="checkbox" id="cert-toggle"><span class="slider"></span><span>Create a self-signed X.509 certificate</span></label>
+      <p id="cert-na" class="blurb" hidden>ML-KEM keys can only encrypt, not sign, so they can't back a self-signed certificate.</p>
+      <div id="cert-fields" hidden>
+        <div class="field"><label for="cn">Common name (CN)</label><input id="cn" placeholder="example.com" spellcheck="false"></div>
+        <div class="row2">
+          <div class="field"><label for="org">Organization</label><input id="org" placeholder="Acme Inc."></div>
+          <div class="field"><label for="ou">Unit</label><input id="ou" placeholder="Engineering"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="country">Country</label><input id="country" maxlength="2" placeholder="US" style="text-transform:uppercase"></div>
+          <div class="field"><label for="days">Valid for (days)</label><input id="days" type="number" min="1" max="36500" value="365"></div>
+        </div>
+        <div class="field"><label for="san">Subject alternative names</label><textarea id="san" rows="2" placeholder="example.com, www.example.com, 192.168.1.10, ::1" spellcheck="false"></textarea>
+          <small>DNS names, IPv4/IPv6 addresses or emails, separated by commas or spaces.</small></div>
+        <label class="check"><input type="checkbox" id="isca"> This is a certificate authority (CA)</label>
+      </div>
+    </section>
+
+    <div class="sticky">
+      <button id="go" type="submit" class="btn primary big">Generate keys</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </form>
+
+  <div id="results" class="results" aria-live="polite">
+    <div class="empty">
+      <div class="empty-art" aria-hidden="true">🔐</div>
+      <h2>Your keys will appear here</h2>
+      <p>Pick an algorithm, then press <b>Generate keys</b>. Everything is computed on your device with the browser's crypto and audited open-source libraries — no servers involved.</p>
+      <ul>
+        <li><b>Ed25519</b> is a great default for SSH.</li>
+        <li><b>ML-DSA</b> and <b>SLH-DSA</b> give post-quantum signatures and certificates.</li>
+        <li><b>ML-KEM</b> gives post-quantum key encapsulation.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<script type="text/plain" id="worker-src">__WORKER__</script>
+<script>__MAIN__</script>
+</body>
+</html>
