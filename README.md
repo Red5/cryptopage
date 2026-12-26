@@ -6,6 +6,8 @@ and a hash-pinned script, and key generation runs in a local Web Worker.
 
 ## Use
 
+Use it online at <https://red5.github.io/cryptopage/>, or build it yourself:
+
     npm install
     npm run build        # -> dist/index.html (self-contained, ~130 KB; open it directly or serve it)
     npm start            # optional local server on :8080
