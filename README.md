@@ -36,3 +36,12 @@ WASM was evaluated and judged unnecessary: the slowest option (SLH-DSA "s" sets)
 
 PQ encodings follow RFC 9881 (ML-DSA, seed form) / RFC 9909 (SLH-DSA) / ML-KEM LAMPS drafts; OpenSSL 3.5+ reads them.
 OpenSSH and browsers do not accept PQ signature keys yet.
+
+## License
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.

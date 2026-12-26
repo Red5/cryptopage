@@ -159,5 +159,115 @@ ${ze(e).match(/.{1,64}/g).join(`
 </script>
 <script>(()=>{var K=new TextEncoder;var ve=globalThis.crypto.subtle;var y=[{id:"ed25519",name:"Ed25519",group:"Classical",blurb:"Modern, fast, small keys. The best default for SSH.",ssh:!0,cert:!0,params:null},{id:"ecdsa",name:"ECDSA",group:"Classical",blurb:"NIST elliptic curves. Widely supported (TLS, SSH, code signing).",ssh:!0,cert:!0,paramLabel:"Curve",params:[{v:"P-256",l:"P-256 (256-bit)"},{v:"P-384",l:"P-384 (384-bit)"},{v:"P-521",l:"P-521 (521-bit)"}],def:"P-256"},{id:"rsa",name:"RSA",group:"Classical",blurb:"Universal compatibility. Larger and slower than elliptic curves.",ssh:!0,cert:!0,paramLabel:"Key size",params:[{v:"2048",l:"2048 bits"},{v:"3072",l:"3072 bits"},{v:"4096",l:"4096 bits (slow)"}],def:"3072"},{id:"ed448",name:"Ed448",group:"Classical",blurb:"Edwards curve with ~224-bit security. Not supported by OpenSSH.",ssh:!1,cert:!0,params:null},{id:"mldsa",name:"ML-DSA",group:"Post-quantum",pq:!0,blurb:"FIPS 204 lattice signatures (Dilithium). The general-purpose PQ signature.",ssh:!1,cert:!0,paramLabel:"Parameter set",params:[{v:"44",l:"ML-DSA-44 (NIST level 2)"},{v:"65",l:"ML-DSA-65 (NIST level 3)"},{v:"87",l:"ML-DSA-87 (NIST level 5)"}],def:"65"},{id:"slhdsa",name:"SLH-DSA",group:"Post-quantum",pq:!0,blurb:"FIPS 205 hash-based signatures (SPHINCS+). Conservative assumptions, big signatures.",ssh:!1,cert:!0,paramLabel:"Parameter set",params:["sha2","shake"].flatMap(e=>[128,192,256].flatMap(n=>["s","f"].map(t=>({v:`${e}_${n}${t}`,l:`SLH-DSA-${e.toUpperCase()}-${n}${t} (${t==="s"?"small sig, slow":"fast, larger sig"})`,g:e==="sha2"?"SHA-2":"SHAKE"})))),def:"sha2_128s"},{id:"mlkem",name:"ML-KEM",group:"Post-quantum",pq:!0,blurb:"FIPS 203 key encapsulation (Kyber). For key exchange/encryption, not signing \u2014 no certificate.",ssh:!1,cert:!1,paramLabel:"Parameter set",params:[{v:"512",l:"ML-KEM-512 (NIST level 1)"},{v:"768",l:"ML-KEM-768 (NIST level 3)"},{v:"1024",l:"ML-KEM-1024 (NIST level 5)"}],def:"768"}];var R=(()=>{let e=new Uint32Array(256);for(let n=0;n<256;n++){let t=n;for(let a=0;a<8;a++)t=t&1?3988292384^t>>>1:t>>>1;e[n]=t>>>0}return e})(),_=e=>{let n=4294967295;for(let t=0;t<e.length;t++)n=R[(n^e[t])&255]^n>>>8;return(n^4294967295)>>>0};function w(e){let n=new TextEncoder,t=[],a=[],o=0,i=new Date,f=i.getHours()<<11|i.getMinutes()<<5|i.getSeconds()>>1,d=i.getFullYear()-1980<<9|i.getMonth()+1<<5|i.getDate();for(let u of e){let m=n.encode(u.name),A=_(u.data),p=new DataView(new ArrayBuffer(30));p.setUint32(0,67324752,!0),p.setUint16(4,20,!0),p.setUint16(6,2048,!0),p.setUint16(8,0,!0),p.setUint16(10,f,!0),p.setUint16(12,d,!0),p.setUint32(14,A,!0),p.setUint32(18,u.data.length,!0),p.setUint32(22,u.data.length,!0),p.setUint16(26,m.length,!0),p.setUint16(28,0,!0),t.push(new Uint8Array(p.buffer),m,u.data);let l=new DataView(new ArrayBuffer(46));l.setUint32(0,33639248,!0),l.setUint16(4,798,!0),l.setUint16(6,20,!0),l.setUint16(8,2048,!0),l.setUint16(12,f,!0),l.setUint16(14,d,!0),l.setUint32(16,A,!0),l.setUint32(20,u.data.length,!0),l.setUint32(24,u.data.length,!0),l.setUint16(28,m.length,!0),l.setUint32(38,(u.mode??420)<<16>>>0,!0),l.setUint32(42,o,!0),a.push(new Uint8Array(l.buffer),m),o+=30+m.length+u.data.length}let E=a.reduce((u,m)=>u+m.length,0),g=new DataView(new ArrayBuffer(22));return g.setUint32(0,101010256,!0),g.setUint16(8,e.length,!0),g.setUint16(10,e.length,!0),g.setUint32(12,E,!0),g.setUint32(16,o,!0),new Blob([...t,...a,new Uint8Array(g.buffer)],{type:"application/zip"})}var r=(e,n=document)=>n.querySelector(e),s=(e,n={},...t)=>{let a=Object.assign(document.createElement(e),n);return a.append(...t.filter(o=>o!=null)),a},c={family:"ed25519",param:null,result:null,busy:!1},F=r("#worker-src").textContent,h=null;function k(){let e=r("#families");e.replaceChildren();for(let n of["Classical","Post-quantum"]){let t=s("div",{className:"fgroup"},s("div",{className:"fgroup-title",textContent:n})),a=s("div",{className:"chips",role:"radiogroup",ariaLabel:n+" algorithms"});for(let o of y.filter(i=>i.group===n)){let i=s("button",{type:"button",className:"chip"+(o.id===c.family?" on":""),role:"radio",ariaChecked:String(o.id===c.family),textContent:o.name});i.onclick=()=>{c.family=o.id,c.param=null,k(),U(),S()},a.append(i)}t.append(a),e.append(t)}}var x=()=>y.find(e=>e.id===c.family);function U(){let e=x();r("#blurb").textContent=e.blurb,r("#pq-note").hidden=!e.pq;let n=r("#param-wrap");if(n.hidden=!e.params,!e.params)return;r("#param-label").textContent=e.paramLabel;let t=r("#param");t.replaceChildren();let a={};for(let o of e.params){let i=s("option",{value:o.v,textContent:o.l});o.g?(a[o.g]??=s("optgroup",{label:o.g})).append(i):t.append(i)}t.append(...Object.values(a)),c.param=c.param??e.def,t.value=c.param,t.onchange=()=>c.param=t.value}function S(){let e=x();r("#ssh-opt").hidden=!e.ssh,r("#cert-card").classList.toggle("disabled",!e.cert),r("#cert-toggle").disabled=!e.cert,r("#cert-na").hidden=e.cert,r("#cert-fields").hidden=!e.cert||!r("#cert-toggle").checked}function b(e,n){c.busy=e;let t=r("#go");t.disabled=e,t.textContent=e?"Generating\u2026":"Generate keys",r("#status").textContent=n||""}function V(){let e=x(),n=a=>r(a).value.trim(),t=n("#basename")||"key";return{family:e.id,param:c.param??void 0,baseName:t,comment:n("#comment"),cert:{enabled:e.cert&&r("#cert-toggle").checked,subject:{CN:n("#cn"),O:n("#org"),OU:n("#ou"),C:n("#country")},days:Math.max(1,Math.min(36500,parseInt(r("#days").value,10)||365)),san:r("#san").value.split(/[\s,;]+/).filter(Boolean),isCA:r("#isca").checked}}}function W(e){return new Promise((n,t)=>{h?.terminate(),h=new Worker(URL.createObjectURL(new Blob([F],{type:"text/javascript"}))),h.onmessage=a=>a.data.ok?n(a.data.result):t(new Error(a.data.error)),h.onerror=a=>t(new Error(a.message||"Worker failed")),h.postMessage(e)})}async function P(){if(c.busy)return;let e=V();if(e.cert.enabled&&!e.cert.subject.CN){r("#cn").focus(),r("#cn").setCustomValidity("Enter a common name"),r("#cn").reportValidity();return}b(!0,"Working locally in a background thread\u2026");try{c.result=await W(e),J(),b(!1),r("#results").scrollIntoView({behavior:"smooth",block:"start"})}catch(n){b(!1,""),r("#results").replaceChildren(s("div",{className:"error",textContent:"Generation failed: "+n.message}))}}var v={private:["Private key","Keep secret. Anyone with this can impersonate you."],public:["Public key","Safe to share."],ssh:["SSH","OpenSSH formats."],cert:["Certificate","Self-signed X.509."]};function N(e,n){let t=s("a",{href:URL.createObjectURL(n),download:e});document.body.append(t),t.click(),t.remove(),setTimeout(()=>URL.revokeObjectURL(t.href),4e3)}var Y=e=>N(e.filename,new Blob([e.text],{type:e.mime}));function C(e,n){let t=e.textContent;e.textContent=n,e.classList.add("ok"),setTimeout(()=>{e.textContent=t,e.classList.remove("ok")},1200)}function G(e){let n=s("pre",{className:"preview",tabIndex:0});n.textContent=e.text;let t=s("button",{type:"button",className:"btn small",textContent:"Copy"});t.onclick=async()=>{try{await navigator.clipboard.writeText(e.text),C(t,"Copied")}catch{C(t,"Select & copy")}};let a=s("button",{type:"button",className:"btn small primary",textContent:"Download"});return a.onclick=()=>Y(e),s("article",{className:"file"+(e.secret?" secret":"")},s("div",{className:"file-head"},s("div",{},s("div",{className:"file-title"},e.sub),s("div",{className:"file-name",textContent:e.filename})),s("div",{className:"file-actions"},t,a)),e.hint?s("p",{className:"hint",textContent:e.hint}):null,s("details",{},s("summary",{textContent:"Show contents"}),n))}var z=e=>e>=1024?(e/1024).toFixed(1)+" KB":e+" B";function J(){let{summary:e,files:n}=c.result,t=(i,f,d)=>s("div",{className:"stat"},s("div",{className:"k",textContent:i}),s("div",{className:"v"+(d?" mono":""),textContent:f})),a=s("div",{className:"stats"},t("Algorithm",e.name+(e.pq?" \xB7 post-quantum":"")),t("Public key",z(e.pubBytes)),t("Security",`~${e.secBits}-bit`),t("Generated in",e.ms+" ms")),o=[s("div",{className:"res-head"},s("h2",{textContent:"Your keys"}),(()=>{let i=s("button",{type:"button",className:"btn",textContent:"Download all (.zip)"});return i.onclick=()=>{let f=new TextEncoder;N(`${n[0].filename.split(".")[0]}-keys.zip`,w(n.map(d=>({name:d.filename,data:f.encode(d.text),mode:d.secret?384:420}))))},i})()),a];e.fingerprint&&o.push(s("div",{className:"fp"},s("span",{textContent:"SSH fingerprint "}),s("code",{textContent:e.fingerprint}))),e.cert&&o.push(s("div",{className:"fp"},s("span",{textContent:"Valid "}),s("code",{textContent:`${e.cert.notBefore.slice(0,10)} \u2192 ${e.cert.notAfter.slice(0,10)}`}),s("span",{textContent:"  serial "}),s("code",{textContent:e.cert.serial}))),o.push(s("div",{className:"notice",textContent:"These keys exist only in this tab. Nothing was uploaded; reloading or closing the page discards them, so download what you need."}));for(let i of["ssh","private","public","cert"]){let f=n.filter(d=>d.group===i);f.length&&o.push(s("section",{className:"group"},s("h3",{textContent:v[i][0]}),s("p",{className:"sub",textContent:v[i][1]}),...f.map(G)))}e.pq&&o.push(s("p",{className:"foot",textContent:"Post-quantum key and certificate encodings follow NIST FIPS 203/204/205 and the IETF LAMPS drafts/RFCs. OpenSSL 3.5+ reads them; OpenSSH and browsers do not accept PQ signature keys yet."})),r("#results").replaceChildren(...o)}r("#cert-toggle").onchange=S;r("#cn").oninput=e=>e.target.setCustomValidity("");r("#go").onclick=P;r("#form").onsubmit=e=>{e.preventDefault(),P()};k();U();S();})();
 </script>
+<!--
+Local Key Forge
+SPDX-License-Identifier: MIT OR Apache-2.0
+Licensed under either the MIT license (below) or the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0), at your option.
+
+MIT License
+
+Copyright (c) 2026 Paul Gregoire
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+
+This page includes the following third-party software:
+
+========================================================================
+
+@noble/curves 2.5.0
+
+The MIT License (MIT)
+
+Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+========================================================================
+
+@noble/hashes 2.5.0
+
+The MIT License (MIT)
+
+Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+========================================================================
+
+@noble/post-quantum 0.8.0
+
+The MIT License (MIT)
+
+Copyright (c) 2024 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
 </body>
 </html>
